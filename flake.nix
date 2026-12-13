@@ -22,8 +22,8 @@
       systems = import systems;
 
       # Partition development-only outputs (`checks`, `devShells`, `formatter`)
-      # into `./dev`, keeping `agent-skills-nix`, `treefmt-nix`,
-      # `document-skills`, and `declarative-plans` out of the root `flake.lock`
+      # into `./dev`, keeping `declarative-plans`, `devshell`,
+      # `document-skills`, and `treefmt-nix` out of the root `flake.lock`
       # for downstream consumers.
       imports = [
         inputs.flake-parts.flakeModules.partitions

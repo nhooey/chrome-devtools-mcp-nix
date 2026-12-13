@@ -5,15 +5,9 @@
 }:
 {
   imports = [
-    inputs.agent-skills-nix.flakeModules.devshellSkills
+    inputs.devshell.flakeModule
     inputs.treefmt-nix.flakeModule
   ];
-
-  # numtide/devshell installs its launcher as $DEVSHELL_DIR/bin/<name>,
-  # so the name must not shadow `chrome-devtools-mcp`.
-  agent-skills-nix.devshellSkills = {
-    name = "chrome-devtools-mcp-nix-dev";
-  };
 
   perSystem =
     { pkgs, system, ... }:
@@ -66,7 +60,10 @@
         ];
       };
 
+      # numtide/devshell installs its launcher as $DEVSHELL_DIR/bin/<name>,
+      # so the name must not shadow `chrome-devtools-mcp`.
       devshells.default = {
+        name = "chrome-devtools-mcp-nix-dev";
         packages = [
           plansPkg
           markdownSentencePerLinePkg
